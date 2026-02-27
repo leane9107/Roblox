@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Jeu Roblox Fun</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+            background-color: #111;
+            color: white;
+            margin-top: 100px;
+        }
+
+        input {
+            padding: 10px;
+            font-size: 18px;
+            border-radius: 8px;
+            border: none;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 20px;
+            background-color: red;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: darkred;
+        }
+
+        #game {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login">
+        <h1>🎮 Connexion</h1>
+        <input type="text" id="username" placeholder="Entre ton pseudo">
+        <br>
+        <button onclick="login()">Se connecter</button>
+    </div>
+
+    <div id="game">
+        <h1>🔥 Clique pour gagner des points 🔥</h1>
+        <h2 id="welcome"></h2>
+        <h2>Score : <span id="score">0</span></h2>
+        <button onclick="addPoint()">CLIQUE ICI</button>
+    </div>
+
+    <script>
+        let score = 0;
+
+        function login() {
+            const username = document.getElementById("username").value;
+
+            if(username.trim() === "") {
+                alert("Entre un pseudo !");
+                return;
+            }
+
+            document.getElementById("login").style.display = "none";
+            document.getElementById("game").style.display = "block";
+            document.getElementById("welcome").textContent = "Bienvenue " + username + " 👋";
+        }
+
+        function addPoint() {
+            score++;
+            document.getElementById("score").textContent = score;
+        }
+    </script>
+
+</body>
+</html>
